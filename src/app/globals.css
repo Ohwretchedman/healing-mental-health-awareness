@@ -10,7 +10,7 @@ body {
 @keyframes fadeUp {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   100% {
     opacity: 1;
@@ -18,7 +18,7 @@ body {
   }
 }
 
-@keyframes gradientBG {
+@keyframes gradientSlow {
   0% {
     background-position: 0% 50%;
   }
@@ -31,10 +31,10 @@ body {
 }
 
 .animate-fadeUp {
-  animation: fadeUp 1.2s ease-out forwards;
+  animation: fadeUp 1.4s ease-out forwards;
 }
 
-.animate-gradientBG {
+.animate-gradientSlow {
   background-size: 200% 200%;
-  animation: gradientBG 12s ease infinite;
+  animation: gradientSlow 20s ease infinite;
 }
