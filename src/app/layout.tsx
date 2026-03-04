@@ -8,7 +8,7 @@ const playfair = Playfair_Display({
 })
 
 export const metadata = {
-  title: 'UoN Mental Health Awareness',
+  title: 'Mental Health Awareness',
   description: 'A personalized, cinematic mental health awareness experience.',
 }
 

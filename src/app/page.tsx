@@ -4,6 +4,38 @@ import { useEffect, useState, useRef } from 'react'
 import { messages, Message } from '@/lib/messages'
 import { getDeviceMessage } from '@/lib/personalize'
 import { Sun, Moon } from 'lucide-react'
+export const cardTitles = [
+  "Hello, Brave Soul! Your Journey to Wellness Begins Here",
+  "Welcome! Take a Deep Breath and Relax",
+  "Hi There! Courage and Calmness Await You",
+  "Greetings! Embrace Light Today",
+  "Welcome, Friend! Moments of Calm and Joy Ahead",
+  "Hey There! Let Your Heart Feel Lighter Today",
+  "Hello! Take a Pause and Celebrate This Journey"
+]
+
+interface CardHeaderProps {
+  darkMode: boolean
+}
+
+function CardHeader({ darkMode }: CardHeaderProps) {
+  const [title, setTitle] = useState<string>('') // start empty to avoid SSR mismatch
+
+  useEffect(() => {
+    const randomTitle = cardTitles[Math.floor(Math.random() * cardTitles.length)]
+    setTitle(randomTitle)
+  }, [])
+
+  return (
+    <h2
+      className={`text-3xl md:text-4xl font-bold mb-6 tracking-wide drop-shadow-md ${
+        darkMode ? 'text-emerald-100' : 'text-emerald-900'
+      }`}
+    >
+      {title} 👇
+    </h2>
+  )
+}
 
 export default function Home() {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -163,22 +195,34 @@ export default function Home() {
 
   {/* Hero text: render ONLY if card is NOT shown */}
   {!showCard && (
-    <div className="flex items-center justify-center h-full z-20">
-      <h1
-        className={`relative text-4xl md:text-6xl font-light text-center leading-tight ${
-          darkMode ? 'text-white' : 'text-green-900'
-        }`}
-      >
-        UoN Mental Health<br />Awareness 2026
-      </h1>
-    </div>
-  )}
+  <div className="flex items-center justify-center h-full z-20">
+    <h1
+      className={`relative text-5xl md:text-7xl font-extrabold text-center leading-tight tracking-wide text-transparent bg-clip-text drop-shadow-lg ${
+        darkMode
+          ? 'bg-gradient-to-r from-emerald-300 via-teal-200 to-green-100'
+          : 'bg-gradient-to-r from-green-600 via-green-400 to-teal-400'
+      }`}
+    >
+      UoN Mental Health<br />Awareness 2026
+    </h1>
+  </div>
+)}
 </div>
-
-      {/* =========================
-    FLOATING MESSAGE CARD
+{/* =========================
+  FLOATING MESSAGE CARD
 ========================= */}
 <div className="absolute inset-0 flex items-center justify-center pointer-events-auto">
+
+  {/* 1️⃣ Subtle radial glow behind card for depth */}
+  <div className="absolute inset-0 rounded-3xl pointer-events-none
+                  bg-[radial-gradient(circle,rgba(34,197,94,0.08),transparent_80%)]
+                  animate-fade-in-slow z-0" />
+
+  {/* 2️⃣ Layered soft gradient overlays for richness */}
+  <div className="absolute inset-0 pointer-events-none rounded-3xl
+                  bg-gradient-to-tr from-green-900/20 via-emerald-800/15 to-teal-900/10
+                  mix-blend-soft-light z-0" />
+
   <div
     className={`relative z-10 max-w-md w-[90%] backdrop-blur-2xl
        bg-white/30 border border-white/20
@@ -188,30 +232,62 @@ export default function Home() {
     style={{ opacity: showCard ? 1 : 0 }}
   >
 
-    <h2
-      className={`text-2xl font-semibold mb-6 ${
-        darkMode ? 'text-white' : 'text-green-900'
-      }`}
-    >
-      UoN Mental Health Awareness 2026
-    </h2>
+    {/* =========================
+      DYNAMIC CARD HEADER
+    ========================= */}
+    <CardHeader darkMode={darkMode} />
 
-    <p
-      className={`text-lg leading-relaxed whitespace-pre-line ${
-        darkMode ? 'text-white' : 'text-green-900'
-      }`}
-    >
-      {message.content}
-    </p>
+    {/* =========================
+      LOVELY MESSAGE SECTION
+    ========================= */}
+    <div className="relative w-full flex justify-center mt-4">
+      <div
+        className={`relative z-20 max-w-[90%] md:max-w-md 
+          bg-gradient-to-r ${
+            darkMode
+              ? 'from-green-700 via-emerald-600 to-teal-500/20'
+              : 'from-green-100 via-green-200 to-teal-100'
+          }
+          rounded-2xl p-6 shadow-md text-center pointer-events-none
+          animate-fade-in
+        `}
+      >
+        <p
+          className={`text-lg md:text-xl leading-relaxed whitespace-pre-line
+            ${darkMode ? 'text-gray-200' : 'text-gray-800'} 
+            font-medium tracking-wide
+          `}
+        >
+          {/* Emoji before message */}
+          {message.emoji && <span className="mr-2 text-2xl">{message.emoji}</span>}
+          {message.content}
+        </p>
 
-    <button
-      onClick={() =>
-        setMessage(messages[Math.floor(Math.random() * messages.length)])
-      }
-      className="mt-8 px-6 py-3 rounded-full bg-white/70 text-green-800 hover:bg-white hover:scale-105 transition-all duration-300 shadow-md"
-    >
-      Tap for Another Message
-    </button>
+        {/* Subtle sparkle overlay */}
+        <div className="absolute inset-0 rounded-2xl pointer-events-none
+                        bg-[radial-gradient(circle,rgba(255,255,255,0.05),transparent_60%)]" />
+      </div>
+    </div>
+
+    {/* =========================
+      TAP FOR ANOTHER MESSAGE BUTTON
+    ========================= */}
+    <div className="flex justify-center mt-6">
+      <button
+        onClick={() =>
+          setMessage(messages[Math.floor(Math.random() * messages.length)])
+        }
+        className={`px-6 py-3 rounded-full font-semibold text-sm md:text-base
+          shadow-lg transition-all duration-300
+          ${darkMode
+            ? 'bg-gradient-to-r from-green-600 via-emerald-500 to-teal-400 text-white hover:scale-105 hover:brightness-110'
+            : 'bg-gradient-to-r from-green-200 via-green-300 to-teal-200 text-gray-800 hover:scale-105 hover:brightness-105'
+          }
+        `}
+      >
+        ✨ Tap for Another Message ✨
+      </button>
+    </div>
   </div>
 </div>
     </main>

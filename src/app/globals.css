@@ -348,3 +348,18 @@ body.light .bg-white\/30 {
 body.light .bg-white\/70 {
   background-color: rgba(255, 255, 255, 0.7) !important;
 }
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease forwards;
+}
