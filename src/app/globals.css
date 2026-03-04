@@ -221,3 +221,250 @@ body.light .bg-white\/30 {
 body.light .bg-white\/70 {
   background-color: rgba(255, 255, 255, 0.7) !important;
 }
+/* Breathing Glow Effect */
+@keyframes breathingGlow {
+  0% {
+    transform: scale(1);
+    filter: blur(6px);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+  }
+  50% {
+    transform: scale(1.25);
+    filter: blur(10px);
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.5);
+  }
+  100% {
+    transform: scale(1);
+    filter: blur(6px);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+  }
+}
+
+.breathing-glow {
+  animation: breathingGlow 6s ease-in-out infinite;
+}
+
+/* ===============================
+   HEARTBEAT BACKGROUND
+================================ */
+@keyframes heartbeatBg {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.97;
+  }
+}
+
+.heartbeat-bg {
+  animation: heartbeatBg 1s ease-in-out infinite;
+}
+
+/* -------------------------
+   Breathing Glow (Synced)
+-------------------------- */
+@keyframes breathingGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: blur(6px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.4);
+    filter: blur(12px);
+    opacity: 0.9;
+  }
+}
+
+.breathing-glow {
+  animation: breathingGlow 6s ease-in-out infinite;
+}
+
+/* -------------------------
+   Floating Card
+-------------------------- */
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.floating-card {
+  animation: floatCard 8s ease-in-out infinite;
+}
+
+/* -------------------------
+   Heartbeat Background Pulse
+-------------------------- */
+@keyframes heartbeatBG {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+.heartbeat-bg {
+  background: radial-gradient(
+    circle at center,
+    rgba(34, 197, 94, 0.3),
+    transparent 70%
+  );
+  animation: heartbeatBG 6s ease-in-out infinite;
+}
+
+/* -------------------------
+   Slow Moving Waves
+-------------------------- */
+.wave {
+  position: absolute;
+  bottom: -20%;
+  width: 200%;
+  height: 60%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(34, 197, 94, 0.15),
+    transparent 70%
+  );
+  border-radius: 40%;
+  animation: waveMove 30s linear infinite;
+}
+
+.wave1 {
+  animation-duration: 40s;
+}
+.wave2 {
+  animation-duration: 60s;
+  opacity: 0.4;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-25%) translateY(-10px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* --------------------------
+   Floating Card
+--------------------------- */
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.floating-card {
+  animation: floatCard 8s ease-in-out infinite;
+}
+
+/* --------------------------
+   Heartbeat Overlay
+--------------------------- */
+.heartbeat-overlay {
+  background: radial-gradient(
+    circle at center,
+    rgba(34, 197, 94, 0.2),
+    transparent 70%
+  );
+  transition: transform 0.1s linear;
+}
+
+/* --------------------------
+   Mist Layer
+--------------------------- */
+.mist-layer {
+  background: url("/mist.png");
+  background-size: cover;
+  opacity: 0.15;
+  animation: mistMove 60s linear infinite;
+}
+
+@keyframes mistMove {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-20%);
+  }
+}
+
+/* --------------------------
+   Breath Fade
+--------------------------- */
+@keyframes fadeSlow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.animate-fadeSlow {
+  animation: fadeSlow 4s ease-in-out infinite;
+}
+
+/* -------------------------
+   Grain Texture Overlay
+-------------------------- */
+/* Base: invisible and no animation */
+.grain-overlay {
+  background-image: url("/grain.png");
+  background-repeat: repeat;
+  opacity: 0;
+}
+
+/* Only animate AFTER mount */
+.grain-visible {
+  animation: grainMove 8s steps(10) infinite;
+  transition: opacity 800ms ease;
+}
+
+/* Dark */
+.mental-dark .grain-visible {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* Light */
+.mental-light .grain-visible {
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+@keyframes grainMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1%);
+  }
+  75% {
+    transform: translate(-1%, -1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
