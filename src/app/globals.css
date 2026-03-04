@@ -2,79 +2,222 @@
 @tailwind components;
 @tailwind utilities;
 
+/* -------------------
+   FULL HEIGHT & BASE
+-------------------- */
 html,
 body {
   height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
 }
 
-/* Fade Up for card */
-@keyframes fadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fadeUp {
-  animation: fadeUp 1.6s ease-out forwards;
+/* Dark & light backgrounds */
+body.dark {
+  background-color: #000;
+  color: #fff;
 }
 
-/* Slow background zoom */
-@keyframes zoomSlow {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.03);
-  }
-}
-.animate-zoomSlow {
-  animation: zoomSlow 2s ease-out forwards;
+body.light {
+  background-color: #f5f5f5;
+  color: #1f2937; /* slate-800 */
 }
 
-/* Heartbeat pulse */
+/* -------------------
+   HEARTBEAT ANIMATIONS
+-------------------- */
 @keyframes heartbeat {
   0%,
   100% {
     transform: scale(1);
   }
-  25% {
-    transform: scale(1.03);
+  14%,
+  28% {
+    transform: scale(1.06);
+  }
+  42%,
+  70% {
+    transform: scale(0.98);
   }
   50% {
-    transform: scale(1.02);
+    transform: scale(1.03);
   }
 }
 .animate-heartbeat {
-  animation: heartbeat 2s ease-in-out infinite;
+  animation: heartbeat 1s ease-in-out infinite;
 }
 
-/* Shimmer text */
-@keyframes shimmer {
+@keyframes heartbeat-sync {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14%,
+  28% {
+    transform: scale(1.07);
+  }
+  42%,
+  70% {
+    transform: scale(0.97);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+.animate-heartbeat-sync {
+  animation: heartbeat-sync 1s ease-in-out infinite;
+}
+
+/* -------------------
+   SHIMMER ANIMATION
+-------------------- */
+@keyframes shimmer-sync {
   0% {
     background-position: -200% 0;
   }
-  100% {
+  50% {
     background-position: 200% 0;
   }
+  100% {
+    background-position: -200% 0;
+  }
 }
-.animate-shimmer {
+.animate-shimmer-sync {
   background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
+  animation: shimmer-sync 2s ease-in-out infinite;
 }
 
-/* Slow grain overlay */
-@keyframes grainSlow {
+/* -------------------
+   FLOATING PARTICLES
+-------------------- */
+@keyframes float-curve {
   0% {
-    background-position: 0 0;
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(20px, -30px) scale(1.1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-15px, -60px) scale(0.9);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translate(10px, -90px) scale(1.05);
+    opacity: 0.5;
   }
   100% {
-    background-position: 100% 100%;
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+}
+.animate-float-curve {
+  animation: float-curve 10s linear infinite;
+}
+
+/* -------------------
+   HERO SCREEN EFFECTS
+-------------------- */
+@keyframes zoomSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+.animate-zoomSlow {
+  animation: zoomSlow 20s linear infinite alternate;
+}
+
+@keyframes grainSlow {
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 100px 100px;
   }
 }
 .animate-grainSlow {
-  animation: grainSlow 20s linear infinite;
+  animation: grainSlow 8s linear infinite;
+}
+
+.bg-radial-glow {
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.05),
+    transparent 60%
+  );
+}
+
+/* -------------------
+   MESSAGE CARD STYLING
+-------------------- */
+.backdrop-blur-xl {
+  backdrop-filter: blur(16px);
+}
+.relative {
+  transition: all 1s ease-in-out;
+}
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* -------------------
+   GRADIENT UTILITIES
+-------------------- */
+.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+
+/* -------------------
+   HERO TEXT GRADIENT
+-------------------- */
+.hero-text-gradient {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.4)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* -------------------
+   THEME TOGGLE ICON
+-------------------- */
+.theme-toggle-btn {
+  padding: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.3);
+  transition: background-color 0.3s ease;
+}
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* -------------------
+   DARK/LIGHT SPECIFIC ELEMENTS
+-------------------- */
+body.light .bg-black {
+  background-color: #f5f5f5 !important;
+}
+body.light .text-white {
+  color: #1f2937 !important;
+}
+body.light .bg-white\/30 {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+body.light .bg-white\/70 {
+  background-color: rgba(255, 255, 255, 0.7) !important;
 }

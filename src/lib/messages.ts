@@ -1,18 +1,118 @@
-export const messages = [
-  {
-    content: `You are not behind.\nYou are becoming.`,
-    colors: "from-rose-400 via-pink-500 to-purple-600"
-  },
-  {
-    content: `Even in silence,\nyour heart is still fighting for you.`,
-    colors: "from-indigo-500 via-purple-500 to-pink-500"
-  },
-  {
-    content: `The weight you carry\nis not your identity.`,
-    colors: "from-amber-400 via-orange-500 to-rose-500"
-  },
-  {
-    content: `Storms refine.\nThey do not erase.`,
-    colors: "from-blue-500 via-indigo-600 to-purple-700"
-  }
+export type Theme = 'fear' | 'grief' | 'endurance' | 'identity' | 'hope'
+
+export interface Message {
+  content: string
+  theme: Theme
+}
+
+export const messages: Message[] = [
+  // FEAR (20)
+  { content: "Fear does not define you.", theme: 'fear' },
+  { content: "You are stronger than your doubts.", theme: 'fear' },
+  { content: "Darkness cannot overcome steady light.", theme: 'fear' },
+  { content: "Even the smallest courage defeats fear.", theme: 'fear' },
+  { content: "Peace stands watch over your mind.", theme: 'fear' },
+  { content: "Your courage is quietly unwavering.", theme: 'fear' },
+  { content: "Fear is temporary; your heart is eternal.", theme: 'fear' },
+  { content: "A steady soul cannot be shaken by doubt.", theme: 'fear' },
+  { content: "Shadows fade in the presence of light.", theme: 'fear' },
+  { content: "Even trembling hearts find strength.", theme: 'fear' },
+  { content: "Trust grows when fear loosens its grip.", theme: 'fear' },
+  { content: "The smallest light dispels deepest fear.", theme: 'fear' },
+  { content: "Your bravery is a quiet revolution.", theme: 'fear' },
+  { content: "Fear is only a passing shadow.", theme: 'fear' },
+  { content: "Steady hearts endure the storm.", theme: 'fear' },
+  { content: "You rise even when afraid.", theme: 'fear' },
+  { content: "Inner calm outlasts outward chaos.", theme: 'fear' },
+  { content: "The night is strong, but so are you.", theme: 'fear' },
+  { content: "Bravery blooms quietly within.", theme: 'fear' },
+  { content: "Fear is real; courage is stronger.", theme: 'fear' },
+
+  // GRIEF (20)
+  { content: "There is comfort prepared for sorrow.", theme: 'grief' },
+  { content: "Even waiting has purpose.", theme: 'grief' },
+  { content: "Your tears are not unnoticed.", theme: 'grief' },
+  { content: "Hope speaks softly, but it does not lie.", theme: 'grief' },
+  { content: "Renewal comes after mourning.", theme: 'grief' },
+  { content: "Grief is a journey, not a destination.", theme: 'grief' },
+  { content: "Even silent tears carry strength.", theme: 'grief' },
+  { content: "The heart heals in quiet moments.", theme: 'grief' },
+  { content: "From sorrow, resilience is born.", theme: 'grief' },
+  { content: "You are held even when you ache.", theme: 'grief' },
+  { content: "Pain teaches the value of joy.", theme: 'grief' },
+  { content: "Even shadows will eventually lift.", theme: 'grief' },
+  { content: "Grief softens to wisdom over time.", theme: 'grief' },
+  { content: "The deepest wounds teach compassion.", theme: 'grief' },
+  { content: "Your mourning is honored and held.", theme: 'grief' },
+  { content: "Sorrow can be a seed for growth.", theme: 'grief' },
+  { content: "Even storms eventually calm.", theme: 'grief' },
+  { content: "Your heart will bloom again.", theme: 'grief' },
+  { content: "Every tear waters hidden strength.", theme: 'grief' },
+  { content: "Healing whispers in the quiet hours.", theme: 'grief' },
+
+  // ENDURANCE (20)
+  { content: "Strength rises in those who choose to wait.", theme: 'endurance' },
+  { content: "Even small faith moves mountains in time.", theme: 'endurance' },
+  { content: "Your labor in goodness is not in vain.", theme: 'endurance' },
+  { content: "Patience shapes strength.", theme: 'endurance' },
+  { content: "The steadfast heart stands secure.", theme: 'endurance' },
+  { content: "Resilience blooms in quiet perseverance.", theme: 'endurance' },
+  { content: "Even the longest journey has purpose.", theme: 'endurance' },
+  { content: "Hold fast; endurance brings clarity.", theme: 'endurance' },
+  { content: "Step by step, you rise above.", theme: 'endurance' },
+  { content: "Persistence is the unseen strength of the soul.", theme: 'endurance' },
+  { content: "The patient heart conquers trials.", theme: 'endurance' },
+  { content: "Steadfastness leads to hidden victories.", theme: 'endurance' },
+  { content: "Endurance carries silent power.", theme: 'endurance' },
+  { content: "Strong roots weather the heaviest storms.", theme: 'endurance' },
+  { content: "Faithful steps withstand every trial.", theme: 'endurance' },
+  { content: "Quiet courage endures.", theme: 'endurance' },
+  { content: "Resilience grows in every challenge.", theme: 'endurance' },
+  { content: "Strength is built in small moments.", theme: 'endurance' },
+  { content: "Hold the line; growth is underway.", theme: 'endurance' },
+  { content: "Endurance turns struggle into wisdom.", theme: 'endurance' },
+
+  // IDENTITY (20)
+  { content: "You are seen in your quiet battles.", theme: 'identity' },
+  { content: "You are formed with intention.", theme: 'identity' },
+  { content: "Your story is held with care.", theme: 'identity' },
+  { content: "You are planted beside living waters.", theme: 'identity' },
+  { content: "You are invited into rest.", theme: 'identity' },
+  { content: "Your soul is recognized by its own light.", theme: 'identity' },
+  { content: "Even when alone, you are complete.", theme: 'identity' },
+  { content: "Your presence shapes the world quietly.", theme: 'identity' },
+  { content: "You are enough, always.", theme: 'identity' },
+  { content: "The essence of you cannot be shaken.", theme: 'identity' },
+  { content: "Your identity is a quiet anchor.", theme: 'identity' },
+  { content: "You are more than circumstances.", theme: 'identity' },
+  { content: "Inner light defines your path.", theme: 'identity' },
+  { content: "You are held in grace unseen.", theme: 'identity' },
+  { content: "Your being matters beyond measure.", theme: 'identity' },
+  { content: "You are cherished for who you are.", theme: 'identity' },
+  { content: "Your uniqueness carries purpose.", theme: 'identity' },
+  { content: "The truth of you is steadfast.", theme: 'identity' },
+  { content: "You are rooted in quiet strength.", theme: 'identity' },
+  { content: "Your essence cannot be diminished.", theme: 'identity' },
+
+  // HOPE (20)
+  { content: "Light lives within you.", theme: 'hope' },
+  { content: "Hope rises with the morning.", theme: 'hope' },
+  { content: "Even now, renewal is beginning.", theme: 'hope' },
+  { content: "Every small act of love matters.", theme: 'hope' },
+  { content: "Mercy meets you every morning.", theme: 'hope' },
+  { content: "Tomorrow carries promise.", theme: 'hope' },
+  { content: "Your heart is a beacon of possibility.", theme: 'hope' },
+  { content: "Even in darkness, hope whispers.", theme: 'hope' },
+  { content: "New light follows every shadow.", theme: 'hope' },
+  { content: "The journey of hope is never wasted.", theme: 'hope' },
+  { content: "Faith plants seeds in barren soil.", theme: 'hope' },
+  { content: "Hope blooms quietly in waiting hearts.", theme: 'hope' },
+  { content: "Every dawn is a chance to begin again.", theme: 'hope' },
+  { content: "Light returns to the faithful soul.", theme: 'hope' },
+  { content: "Your heart carries the promise of joy.", theme: 'hope' },
+  { content: "Hope strengthens the weary spirit.", theme: 'hope' },
+  { content: "The smallest hope can spark great change.", theme: 'hope' },
+  { content: "Hold on; light is coming.", theme: 'hope' },
+  { content: "Faithful hope never fades.", theme: 'hope' },
+  { content: "You are guided by quiet hope.", theme: 'hope' },
 ]
