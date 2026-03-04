@@ -1,36 +1,215 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+🧠 UoN Mental Health Awareness 2026
+A Calm Digital Space for Reflection, Encouragement, and Hope
 
-## Getting Started
+An interactive web experience designed to promote mental health awareness at the University of Nairobi (UoN) through calming visuals, supportive messages, and gentle interactions.
 
-First, run the development server:
+The project blends technology, design, and empathy to create a digital space where users can pause, breathe, and receive encouragement.
 
-```bash
+🌿 Live Experience
+
+(Add your deployment link here)
+
+https://uon-mental-health-awareness.vercel.app
+📸 Preview
+Hero Screen
+
+A calming introduction to the mental wellness experience.
+
+[ Screenshot Placeholder ]
+Message Card Experience
+
+Dynamic encouraging messages delivered in a beautifully styled interface.
+
+[ Screenshot Placeholder ]
+✨ Features
+🌊 Immersive Hero Section
+
+Smooth animated background gradients
+
+Floating ribbon particles
+
+Calm breathing-inspired motion
+
+Gentle transition into the message experience
+
+💬 Dynamic Encouragement Messages
+
+Over 100 supportive messages categorized into emotional themes:
+
+Theme Focus
+Fear Courage and calm in anxious moments
+Grief Comfort during emotional loss
+Endurance Strength through difficult seasons
+Identity Self-worth and belonging
+Hope Optimism and renewal
+
+Each message includes thoughtful emoji accents for emotional warmth.
+
+🎨 Thoughtful Visual Design
+
+Glassmorphism card interface
+
+Ambient lighting and gradients
+
+Calm color palettes designed for mental comfort
+
+Dark mode and light mode themes
+
+🔊 Ambient Audio Atmosphere
+
+Gentle looping calming music
+
+Animation pacing synchronized with audio rhythm
+
+Encourages slow breathing and relaxation
+
+🔄 Interactive Message Discovery
+
+Users can receive a new encouraging message instantly:
+
+✨ Tap for Another Message ✨
+🧰 Technology Stack
+Category Technology
+Frontend Next.js (App Router)
+Language TypeScript
+Styling Tailwind CSS
+Icons Lucide Icons
+Animation CSS + requestAnimationFrame
+Audio HTML5 Audio
+🧱 Project Architecture
+project-root
+│
+├── app
+│ └── page.tsx
+│
+├── components
+│ └── CardHeader.tsx
+│
+├── lib
+│ ├── messages.ts
+│ └── personalize.ts
+│
+├── public
+│ ├── calm.mp3
+│ └── grain.png
+│
+├── styles
+│ └── globals.css
+│
+└── README.md
+⚙️ Installation
+1️⃣ Clone the Repository
+git clone https://github.com/Ohwretchedman/uon-mental-health-awareness.git
+2️⃣ Enter the Project
+cd uon-mental-health-awareness
+3️⃣ Install Dependencies
+npm install
+4️⃣ Run Development Server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
+🌍 Purpose of This Project
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+University life can be intense. Academic pressure, uncertainty, and personal struggles often affect students silently.
 
-## Learn More
+This project aims to:
 
-To learn more about Next.js, take a look at the following resources:
+Encourage mental wellness conversations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Provide small moments of emotional encouragement
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Demonstrate how technology can support wellbeing
 
-## Deploy on Vercel
+Promote awareness during UoN Mental Health Awareness 2026
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+🧠 Design Philosophy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The design was guided by principles of calm digital environments:
+
+• Soft gradients reduce visual stress
+• Slow animations encourage breathing
+• Positive affirmations reinforce resilience
+• Minimal UI prevents cognitive overload
+
+The goal is to create a space that feels emotionally safe.
+
+🚀 Future Improvements
+
+Possible future additions:
+
+🧘 Wellness Modes
+
+Guided breathing exercises
+
+Meditation animations
+
+Relaxation timers
+
+🎵 Audio Options
+
+Rain sounds
+
+Forest ambience
+
+Ocean waves
+
+🌍 Accessibility
+
+Screen reader optimization
+
+Larger text mode
+
+Reduced motion mode
+
+📱 Mobile Enhancements
+
+Gesture interactions
+
+Haptic feedback
+
+Offline support (PWA)
+
+🤝 Contributing
+
+Contributions are welcome!
+
+Ways you can help:
+
+Add more supportive messages
+
+Improve accessibility
+
+Enhance animations
+
+Refine UI design
+
+Steps
+
+1. Fork the repository
+2. Create a new branch
+3. Commit your changes
+4. Submit a pull request
+   📊 Project Goals
+   Goal Status
+   Calming UI experience ✅
+   Message system ✅
+   Dynamic themes ✅
+   Responsive design ✅
+   Advanced wellness tools 🔜
+   📜 License
+
+This project is licensed under the MIT License.
+
+❤️ Acknowledgement
+
+Created in support of:
+
+UoN Mental Health Awareness 2026
+
+Promoting compassion, resilience, and emotional wellbeing in the university community.
+
+🌱 Final Thought
+
+“Sometimes the smallest message arrives exactly when it is needed most.”
