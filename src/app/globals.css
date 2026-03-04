@@ -7,34 +7,74 @@ body {
   height: 100%;
 }
 
+/* Fade Up for card */
 @keyframes fadeUp {
   0% {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(40px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
   }
 }
+.animate-fadeUp {
+  animation: fadeUp 1.6s ease-out forwards;
+}
 
-@keyframes gradientSlow {
+/* Slow background zoom */
+@keyframes zoomSlow {
   0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
+    transform: scale(1);
   }
   100% {
-    background-position: 0% 50%;
+    transform: scale(1.03);
   }
 }
-
-.animate-fadeUp {
-  animation: fadeUp 1.4s ease-out forwards;
+.animate-zoomSlow {
+  animation: zoomSlow 2s ease-out forwards;
 }
 
-.animate-gradientSlow {
-  background-size: 200% 200%;
-  animation: gradientSlow 20s ease infinite;
+/* Heartbeat pulse */
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.03);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+.animate-heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Shimmer text */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Slow grain overlay */
+@keyframes grainSlow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+.animate-grainSlow {
+  animation: grainSlow 20s linear infinite;
 }
