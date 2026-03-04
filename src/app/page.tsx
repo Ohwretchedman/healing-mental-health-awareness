@@ -11,12 +11,6 @@ export default function Home() {
   const [showCard, setShowCard] = useState(false)
   const [message, setMessage] = useState<Message>(messages[0])
 
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
   // 🌙 Dark is now default
   const [darkMode, setDarkMode] = useState(true)
 
@@ -97,11 +91,7 @@ export default function Home() {
       {/* =========================
           GRAIN TEXTURE OVERLAY
       ========================= */}
-      <div
-        className={`grain-overlay pointer-events-none absolute inset-0 z-10 ${
-          mounted ? 'grain-visible' : ''
-       }`}
-      />
+      <div className="grain-overlay pointer-events-none absolute inset-0 z-10" />
 
       {/* =========================
           HEARTBEAT BACKGROUND PULSE
@@ -140,110 +130,90 @@ export default function Home() {
       </div>
 
       {/* =========================
-          HERO SECTION
-      ========================== */}
+    HERO SECTION
+========================= */}
+<div className="absolute inset-0 pointer-events-none">
+  <div
+    className={`absolute inset-0 bg-gradient-to-br ${
+      darkMode
+        ? 'from-green-900 via-emerald-800 to-indigo-900'
+        : 'from-green-200 via-emerald-100 to-blue-100'
+    }`}
+  />
+
+  {/* Ribbons */}
+  <div className="absolute inset-0 pointer-events-none">
+    {ribbons.map((r, i) => (
       <div
-        className={`absolute inset-0 transition-opacity duration-1000 ${
-          showCard ? 'opacity-0' : 'opacity-100'
+        key={i}
+        className="absolute rounded-full breathing-glow"
+        style={{
+          width: `${r.size}px`,
+          height: `${r.size}px`,
+          top: `${r.top}%`,
+          left: `${r.left}%`,
+          animationDelay: `${r.delay}s`,
+          animationDuration: `${breathDuration}s`,
+          background:
+            'linear-gradient(135deg, rgba(34,197,94,0.6), rgba(134,239,172,0.3))',
+        }}
+      />
+    ))}
+  </div>
+
+  {/* Hero text: render ONLY if card is NOT shown */}
+  {!showCard && (
+    <div className="flex items-center justify-center h-full z-20">
+      <h1
+        className={`relative text-4xl md:text-6xl font-light text-center leading-tight ${
+          darkMode ? 'text-white' : 'text-green-900'
         }`}
       >
-        <div
-          className={`absolute inset-0 bg-gradient-to-br ${
-            darkMode
-              ? 'from-green-900 via-emerald-800 to-indigo-900'
-              : 'from-green-200 via-emerald-100 to-blue-100'
-          }`}
-        />
-
-        {/* Ribbons */}
-        <div className="absolute inset-0 pointer-events-none">
-          {ribbons.map((r, i) => (
-            <div
-              key={i}
-              className="absolute rounded-full breathing-glow"
-              style={{
-                width: `${r.size}px`,
-                height: `${r.size}px`,
-                top: `${r.top}%`,
-                left: `${r.left}%`,
-                animationDelay: `${r.delay}s`,
-                animationDuration: `${breathDuration}s`,
-                background:
-                  'linear-gradient(135deg, rgba(34,197,94,0.6), rgba(134,239,172,0.3))',
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center justify-center h-full">
-          <h1
-            className={`relative z-20 text-4xl md:text-6xl font-light text-center leading-tight ${
-              darkMode ? 'text-white' : 'text-green-900'
-            }`}
-          >
-            UoN Mental Health<br />Awareness 2026
-          </h1>
-        </div>
-      </div>
+        UoN Mental Health<br />Awareness 2026
+      </h1>
+    </div>
+  )}
+</div>
 
       {/* =========================
-          FLOATING MESSAGE CARD
-      ========================== */}
-      <div
-        className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ${
-          showCard ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-        }`}
-      >
-        <div
-          className={`absolute inset-0 ${
-            darkMode ? 'bg-green-950' : 'bg-green-50'
-          }`}
-        />
+    FLOATING MESSAGE CARD
+========================= */}
+<div className="absolute inset-0 flex items-center justify-center pointer-events-auto">
+  <div
+    className={`relative z-10 max-w-md w-[90%] backdrop-blur-2xl
+       bg-white/30 border border-white/20
+       rounded-3xl p-10 text-center
+       shadow-[0_0_60px_rgba(34,197,94,0.25)]
+       transition-opacity duration-1000`}
+    style={{ opacity: showCard ? 1 : 0 }}
+  >
 
-        <div
-          className={`absolute inset-0 bg-gradient-to-br ${
-            darkMode
-              ? 'from-green-900 via-emerald-800 to-indigo-900'
-              : 'from-green-200 via-emerald-100 to-blue-100'
-          }`}
-        />
+    <h2
+      className={`text-2xl font-semibold mb-6 ${
+        darkMode ? 'text-white' : 'text-green-900'
+      }`}
+    >
+      UoN Mental Health Awareness 2026
+    </h2>
 
-        <div
-          className="relative z-20 max-w-md w-[90%] backdrop-blur-2xl
-                     bg-white/30 border border-white/20
-                     rounded-3xl p-10 text-center
-                     shadow-[0_0_60px_rgba(34,197,94,0.25)]
-                     floating-card"
-        >
-          <h2
-            className={`text-2xl font-semibold mb-6 ${
-              darkMode ? 'text-white' : 'text-green-900'
-            }`}
-          >
-            UoN Mental Health Awareness 2026
-          </h2>
+    <p
+      className={`text-lg leading-relaxed whitespace-pre-line ${
+        darkMode ? 'text-white' : 'text-green-900'
+      }`}
+    >
+      {message.content}
+    </p>
 
-          <p
-            className={`text-lg leading-relaxed whitespace-pre-line ${
-              darkMode ? 'text-white' : 'text-green-900'
-            }`}
-          >
-            {message.content}
-          </p>
-
-          <button
-            onClick={() =>
-              setMessage(messages[Math.floor(Math.random() * messages.length)])
-            }
-            className="mt-8 px-6 py-3 rounded-full
-                       bg-white/70 text-green-800
-                       hover:bg-white hover:scale-105
-                       transition-all duration-300 shadow-md"
-          >
-            Tap for Another Message
-          </button>
-        </div>
-      </div>
+    <button
+      onClick={() =>
+        setMessage(messages[Math.floor(Math.random() * messages.length)])
+      }
+      className="mt-8 px-6 py-3 rounded-full bg-white/70 text-green-800 hover:bg-white hover:scale-105 transition-all duration-300 shadow-md"
+    >
+      Tap for Another Message
+    </button>
+  </div>
+</div>
     </main>
   )
 }
