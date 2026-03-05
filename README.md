@@ -133,7 +133,7 @@ The design was guided by principles of calm digital environments:
 • Positive affirmations reinforce resilience
 • Minimal UI prevents cognitive overload
 
-The goal is to create a space that feels emotionally safe.
+The goal is to create a space that feels emotionally and mentally safe and.
 
 🚀 Future Improvements
 
