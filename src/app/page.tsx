@@ -243,13 +243,17 @@ useEffect(() => {
                   mix-blend-soft-light z-0" />
 
   <div
-    className={`relative z-10 max-w-md w-[90%] backdrop-blur-2xl
-       bg-white/30 border border-white/20
-       rounded-3xl p-10 text-center
-       shadow-[0_0_60px_rgba(34,197,94,0.25)]
-       transition-opacity duration-1000`}
-    style={{ opacity: showCard ? 1 : 0 }}
-  >
+  className={`relative z-10 max-w-md w-[90%] backdrop-blur-2xl
+     bg-white/30 border border-white/20
+     rounded-3xl p-10 text-center
+     shadow-[0_0_60px_rgba(34,197,94,0.25)]
+     transition-opacity duration-1000
+     card-float`}
+  style={{
+    opacity: showCard ? 1 : 0,
+    '--breathDuration': `${breathDuration}s`,
+  } as React.CSSProperties}
+>
 
     {/* =========================
       DYNAMIC CARD HEADER

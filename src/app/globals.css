@@ -52,20 +52,20 @@ body.light {
 /* -------------------
    FLOATING CARD
 -------------------- */
-@keyframes floatCard {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes cardFloat {
+  0% {
+    transform: translateY(0px);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0px);
   }
 }
 
-.floating-card {
-  animation: floatCard 8s ease-in-out infinite;
-  transition: opacity 1s ease-in-out;
-  transform: translateY(0);
+.card-float {
+  animation: cardFloat var(--breathDuration, 6s) ease-in-out infinite;
 }
 
 /* -------------------
