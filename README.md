@@ -1,29 +1,26 @@
-🧠 UoN Mental Health Awareness 2026
+# 🧠 UoN Mental Health Awareness 2026
+
 A Calm Digital Space for Reflection, Encouragement, and Hope
 
 An interactive web experience designed to promote mental health awareness at the University of Nairobi (UoN) through calming visuals, supportive messages, and gentle interactions.
 
 The project blends technology, design, and empathy to create a digital space where users can pause, breathe, and receive encouragement.
 
-🌿 Live Experience
-
-(Add your deployment link here)
+## 🌿 Live Experience
 
 https://healing-mental-health-awareness.vercel.app
-📸 Preview
-Hero Screen
+
+## 📸 Preview: Hero Screen
 
 A calming introduction to the mental wellness experience.
-
-[ Screenshot Placeholder ]
-Message Card Experience
 
 Dynamic encouraging messages delivered in a beautifully styled interface.
 
 ![[ hello_screen.png ]](public/hello_screen.png)
 
-✨ Features
-🌊 Immersive Hero Section
+## ✨ Features
+
+### 🌊 Immersive Hero Section
 
 Smooth animated background gradients
 
@@ -33,7 +30,7 @@ Calm breathing-inspired motion
 
 Gentle transition into the message experience
 
-💬 Dynamic Encouragement Messages
+### 💬 Dynamic Encouragement Messages
 
 Over 100 supportive messages categorized into emotional themes:
 
@@ -46,7 +43,7 @@ Hope Optimism and renewal
 
 Each message includes thoughtful emoji accents for emotional warmth.
 
-🎨 Thoughtful Visual Design
+### 🎨 Thoughtful Visual Design
 
 Glassmorphism card interface
 
@@ -56,7 +53,7 @@ Calm color palettes designed for mental comfort
 
 Dark mode and light mode themes
 
-🔊 Ambient Audio Atmosphere
+### 🔊 Ambient Audio Atmosphere
 
 Gentle looping calming music
 
@@ -64,12 +61,14 @@ Animation pacing synchronized with audio rhythm
 
 Encourages slow breathing and relaxation
 
-🔄 Interactive Message Discovery
+### 🔄 Interactive Message Discovery
 
 Users can receive a new encouraging message instantly:
 
 ✨ Tap for Another Message ✨
-🧰 Technology Stack
+
+## 🧰 Technology Stack
+
 Category Technology
 Frontend Next.js (App Router)
 Language TypeScript
@@ -77,7 +76,9 @@ Styling Tailwind CSS
 Icons Lucide Icons
 Animation CSS + requestAnimationFrame
 Audio HTML5 Audio
-🧱 Project Architecture
+
+## 🧱 Project Architecture
+
 project-root
 │
 ├── app
@@ -98,20 +99,30 @@ project-root
 │ └── globals.css
 │
 └── README.md
-⚙️ Installation
-1️⃣ Clone the Repository
-git clone https://github.com/Ohwretchedman/uon-mental-health-awareness.git
-2️⃣ Enter the Project
+
+## ⚙️ Installation
+
+### 1️⃣ Clone the Repository
+
+git clone https://github.com/Ohwretchedman/healing-mental-health-awareness.git
+
+### 2️⃣ Enter the Project
+
 cd uon-mental-health-awareness
-3️⃣ Install Dependencies
+
+### 3️⃣ Install Dependencies
+
 npm install
-4️⃣ Run Development Server
+
+### 4️⃣ Run Development Server
+
 npm run dev
 
 Open:
 
 http://localhost:3000
-🌍 Purpose of This Project
+
+## 🌍 Purpose of This Project
 
 University life can be intense. Academic pressure, uncertainty, and personal struggles often affect students silently.
 
@@ -125,7 +136,7 @@ Demonstrate how technology can support wellbeing
 
 Promote awareness during UoN Mental Health Awareness 2026
 
-🧠 Design Philosophy
+## 🧠 Design Philosophy
 
 The design was guided by principles of calm digital environments:
 
@@ -136,11 +147,11 @@ The design was guided by principles of calm digital environments:
 
 The goal is to create a space that feels emotionally and mentally safe and.
 
-🚀 Future Improvements
+## 🚀 Future Improvements
 
 Possible future additions:
 
-🧘 Wellness Modes
+### 🧘 Wellness Modes
 
 Guided breathing exercises
 
@@ -148,7 +159,7 @@ Meditation animations
 
 Relaxation timers
 
-🎵 Audio Options
+### 🎵 Audio Options
 
 Rain sounds
 
@@ -156,7 +167,7 @@ Forest ambience
 
 Ocean waves
 
-🌍 Accessibility
+### 🌍 Accessibility
 
 Screen reader optimization
 
@@ -164,7 +175,7 @@ Larger text mode
 
 Reduced motion mode
 
-📱 Mobile Enhancements
+### 📱 Mobile Enhancements
 
 Gesture interactions
 
@@ -172,7 +183,7 @@ Haptic feedback
 
 Offline support (PWA)
 
-🤝 Contributing
+## 🤝 Contributing
 
 Contributions are welcome!
 
@@ -192,18 +203,21 @@ Steps
 2. Create a new branch
 3. Commit your changes
 4. Submit a pull request
-   📊 Project Goals
+
+   ### 📊 Project Goals
+
    Goal Status
    Calming UI experience ✅
    Message system ✅
    Dynamic themes ✅
    Responsive design ✅
    Advanced wellness tools 🔜
-   📜 License
 
-This project is licensed under the MIT License.
+   ### 📜 License
 
-❤️ Acknowledgement
+   This project is licensed under the MIT License.
+
+## ❤️ Acknowledgement
 
 Created in support of:
 
@@ -211,6 +225,6 @@ UoN Mental Health Awareness 2026
 
 Promoting compassion, resilience, and emotional wellbeing in the university community.
 
-🌱 Final Thought
+## 🌱 Final Thought
 
 “Sometimes the smallest message arrives exactly when it is needed most.”
