@@ -24,28 +24,29 @@ body.dark {
 
 body.light {
   background-color: #f5f5f5;
-  color: #1f2937; /* slate-800 */
+  color: #1f2937;
+  /* slate-800 */
 }
 
 /* -------------------
    HEARTBEAT BACKGROUND
 -------------------- */
 @keyframes heartbeatBG {
+
   0%,
   100% {
     opacity: 0.05;
   }
+
   50% {
     opacity: 0.12;
   }
 }
 
 .heartbeat-bg {
-  background: radial-gradient(
-    circle at center,
-    rgba(34, 197, 94, 0.3),
-    transparent 70%
-  );
+  background: radial-gradient(circle at center,
+      rgba(34, 197, 94, 0.3),
+      transparent 70%);
   animation: heartbeatBG 6s ease-in-out infinite;
 }
 
@@ -56,9 +57,11 @@ body.light {
   0% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-12px);
   }
+
   100% {
     transform: translateY(0px);
   }
@@ -72,12 +75,14 @@ body.light {
    BREATHING GLOW (SYNCED)
 -------------------- */
 @keyframes breathingGlow {
+
   0%,
   100% {
     transform: scale(1);
     filter: blur(6px);
     opacity: 0.5;
   }
+
   50% {
     transform: scale(1.4);
     filter: blur(12px);
@@ -97,33 +102,36 @@ body.light {
   0% {
     transform: scale(1);
   }
+
   100% {
     transform: scale(1.05);
   }
 }
+
 .animate-zoomSlow {
   animation: zoomSlow 20s linear infinite alternate;
 }
 
 @keyframes grainSlow {
+
   0%,
   100% {
     background-position: 0 0;
   }
+
   50% {
     background-position: 100px 100px;
   }
 }
+
 .animate-grainSlow {
   animation: grainSlow 8s linear infinite;
 }
 
 .bg-radial-glow {
-  background: radial-gradient(
-    circle at top,
-    rgba(255, 255, 255, 0.05),
-    transparent 60%
-  );
+  background: radial-gradient(circle at top,
+      rgba(255, 255, 255, 0.05),
+      transparent 60%);
 }
 
 /* -------------------
@@ -133,13 +141,16 @@ body.light {
   0% {
     background-position: -200% 0;
   }
+
   50% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
 }
+
 .animate-shimmer-sync {
   background-size: 200% 100%;
   animation: shimmer-sync 2s ease-in-out infinite;
@@ -153,23 +164,28 @@ body.light {
     transform: translate(0, 0) scale(1);
     opacity: 0;
   }
+
   25% {
     transform: translate(20px, -30px) scale(1.1);
     opacity: 0.5;
   }
+
   50% {
     transform: translate(-15px, -60px) scale(0.9);
     opacity: 0.3;
   }
+
   75% {
     transform: translate(10px, -90px) scale(1.05);
     opacity: 0.5;
   }
+
   100% {
     transform: translate(0, 0) scale(1);
     opacity: 0;
   }
 }
+
 .animate-float-curve {
   animation: float-curve 10s linear infinite;
 }
@@ -182,17 +198,17 @@ body.light {
   bottom: -20%;
   width: 200%;
   height: 60%;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(34, 197, 94, 0.15),
-    transparent 70%
-  );
+  background: radial-gradient(circle at 50% 50%,
+      rgba(34, 197, 94, 0.15),
+      transparent 70%);
   border-radius: 40%;
   animation: waveMove 30s linear infinite;
 }
+
 .wave1 {
   animation-duration: 40s;
 }
+
 .wave2 {
   animation-duration: 60s;
   opacity: 0.4;
@@ -202,9 +218,11 @@ body.light {
   0% {
     transform: translateX(0) translateY(0);
   }
+
   50% {
     transform: translateX(-25%) translateY(-10px);
   }
+
   100% {
     transform: translateX(-50%) translateY(0);
   }
@@ -224,6 +242,7 @@ body.light {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-20%);
   }
@@ -233,14 +252,17 @@ body.light {
    BREATH FADE
 -------------------- */
 @keyframes fadeSlow {
+
   0%,
   100% {
     opacity: 0.4;
   }
+
   50% {
     opacity: 1;
   }
 }
+
 .animate-fadeSlow {
   animation: fadeSlow 4s ease-in-out infinite;
 }
@@ -253,14 +275,17 @@ body.light {
   background-repeat: repeat;
   opacity: 0.1;
 }
+
 .grain-visible {
   animation: grainMove 8s steps(10) infinite;
   transition: opacity 800ms ease;
 }
+
 .mental-dark .grain-visible {
   opacity: 0.1;
   mix-blend-mode: overlay;
 }
+
 .mental-light .grain-visible {
   opacity: 0.12;
   mix-blend-mode: multiply;
@@ -270,15 +295,19 @@ body.light {
   0% {
     transform: translate(0, 0);
   }
+
   25% {
     transform: translate(-1%, 1%);
   }
+
   50% {
     transform: translate(1%, -1%);
   }
+
   75% {
     transform: translate(-1%, -1%);
   }
+
   100% {
     transform: translate(0, 0);
   }
@@ -290,9 +319,11 @@ body.light {
 .backdrop-blur-xl {
   backdrop-filter: blur(16px);
 }
+
 .relative {
   transition: all 1s ease-in-out;
 }
+
 button {
   cursor: pointer;
   transition: all 0.3s ease;
@@ -309,12 +340,10 @@ button {
    HERO TEXT GRADIENT
 -------------------- */
 .hero-text-gradient {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.4),
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.4)
-  );
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.4),
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.4));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -329,6 +358,7 @@ button {
   background-color: rgba(255, 255, 255, 0.3);
   transition: background-color 0.3s ease;
 }
+
 .theme-toggle-btn:hover {
   background-color: rgba(255, 255, 255, 0.5);
 }
@@ -339,12 +369,15 @@ button {
 body.light .bg-black {
   background-color: #f5f5f5 !important;
 }
+
 body.light .text-white {
   color: #1f2937 !important;
 }
+
 body.light .bg-white\/30 {
   background-color: rgba(255, 255, 255, 0.3) !important;
 }
+
 body.light .bg-white\/70 {
   background-color: rgba(255, 255, 255, 0.7) !important;
 }
@@ -354,6 +387,7 @@ body.light .bg-white\/70 {
     opacity: 0;
     transform: translateY(10px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);

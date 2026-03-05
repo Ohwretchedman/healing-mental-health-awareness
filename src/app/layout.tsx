@@ -1,16 +1,16 @@
-import './globals.css'
-import { ReactNode } from 'react'
-import { Playfair_Display } from 'next/font/google'
+import "./globals.css";
+import { ReactNode } from "react";
+import { Playfair_Display } from "next/font/google";
 
 const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-})
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
 
 export const metadata = {
-  title: 'Mental Health Awareness',
-  description: 'A personalized, cinematic mental health awareness experience.',
-}
+  title: "Mental Health Awareness",
+  description: "A personalized, cinematic mental health awareness experience.",
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -24,5 +24,5 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className={playfair.className}>{children}</body>
     </html>
-  )
+  );
 }
