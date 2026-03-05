@@ -2,6 +2,7 @@
 import { hashStringToNumber } from '@/lib/personalize'
 import { useEffect, useState, useRef } from 'react'
 import { messages, Message } from '@/lib/messages'
+import { Info } from 'lucide-react'
 import { Sun, Moon } from 'lucide-react'
 const cardTitles = [
   "Hello, Brave Soul! Your Journey to Wellness Begins Here",
@@ -41,7 +42,7 @@ function CardHeader({ darkMode }: CardHeaderProps) {
 
 export default function Home() {
   const audioRef = useRef<HTMLAudioElement>(null)
-
+  const [showInfo, setShowInfo] = useState(false)
   const [showCard, setShowCard] = useState(false)
   const [messageIndex, setMessageIndex] = useState(0)
 const [orderedMessages, setOrderedMessages] = useState<Message[]>([])
@@ -138,6 +139,59 @@ useEffect(() => {
       } relative flex items-center justify-center min-h-screen overflow-hidden transition-all duration-700`}
 >
       <audio ref={audioRef} src="/calm.mp3" loop className="hidden" />
+
+      {/* =========================
+      FLOATING INFO BUTTON
+========================= */}
+<div className="fixed bottom-8 right-8 z-50">
+
+  <button
+    onClick={(e) => {
+      e.stopPropagation()
+      setShowInfo(!showInfo)
+    }}
+    className={`w-12 h-12 flex items-center justify-center
+      rounded-full backdrop-blur-lg border border-white/20
+      shadow-lg transition-all duration-300
+      hover:scale-110
+      ${
+        darkMode
+          ? 'bg-white/10 text-emerald-200'
+          : 'bg-white/70 text-emerald-800'
+      }`}
+  >
+    <Info className="w-5 h-5" />
+  </button>
+  {showInfo && (
+  <div
+    className={`fixed bottom-24 right-8 max-w-xs p-5 rounded-2xl
+      backdrop-blur-xl border border-white/20
+      shadow-2xl text-sm leading-relaxed
+      animate-fade-in
+      ${
+        darkMode
+          ? 'bg-green-900/70 text-emerald-100'
+          : 'bg-white/80 text-gray-800'
+      }`}
+  >
+    <p className="font-semibold mb-2">
+      About This Experience
+    </p>
+
+    <p>
+      These reflections are part of the
+      <strong> UoN Mental Health Awareness 2026 </strong>
+      initiative.
+    </p>
+
+    <p className="mt-2">
+      Take a moment to breathe, read slowly,
+      and let the words settle gently.
+    </p>
+  </div>
+)}
+
+</div>
 
       {/* =========================
           GRAIN TEXTURE OVERLAY
