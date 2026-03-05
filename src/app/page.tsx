@@ -1,17 +1,19 @@
 'use client'
-
+import { hashStringToNumber } from '@/lib/personalize'
 import { useEffect, useState, useRef } from 'react'
 import { messages, Message } from '@/lib/messages'
-import { getDeviceMessage } from '@/lib/personalize'
 import { Sun, Moon } from 'lucide-react'
 const cardTitles = [
   "Hello, Brave Soul! Your Journey to Wellness Begins Here",
-  "Welcome! Take a Deep Breath and Relax",
-  "Hi There! Courage and Calmness Await You",
-  "Greetings! Embrace Light Today",
-  "Welcome, Friend! Moments of Calm and Joy Ahead",
-  "Hey There! Let Your Heart Feel Lighter Today",
-  "Hello! Take a Pause and Celebrate This Journey"
+  "A Thought for Your Well-Being",
+  "Hello! Pause and Breathe for a Moment",
+  "Welcome! This is Your Moment of Calm",
+  "Welcome, Friend! A Little Light for Your Day",
+  "Greetings! A Small Step Toward Peace",
+  "Welcome! Let Kindness Meet You Here",
+  "Welcome! Be Lifted Up by This Thought",
+  "Hello! A Gentle Reminder for You",
+  "Welcome! A Thought to Brighten Your Day"
 ]
 
 interface CardHeaderProps {
@@ -41,7 +43,8 @@ export default function Home() {
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const [showCard, setShowCard] = useState(false)
-  const [message, setMessage] = useState<Message>(messages[0])
+  const [messageIndex, setMessageIndex] = useState(0)
+const [orderedMessages, setOrderedMessages] = useState<Message[]>([])
 
   // 🌙 Dark is now default
   const [darkMode, setDarkMode] = useState(true)
@@ -98,18 +101,34 @@ export default function Home() {
     animate()
   }, [])
 
-  /* ---------------------------
-     Setup
-  ---------------------------- */
-  useEffect(() => {
-    const personalized = getDeviceMessage(messages, navigator.userAgent)
-    setMessage(personalized)
+/* ---------------------------
+   Setup
+---------------------------- */
+useEffect(() => {
+  const seed =
+    localStorage.getItem("deviceSeed") ||
+    (() => {
+      const id = crypto.randomUUID()
+      localStorage.setItem("deviceSeed", id)
+      return id
+    })()
 
-    const timer = setTimeout(() => setShowCard(true), 2800)
+  const startIndex = hashStringToNumber(seed, messages.length)
 
-    playAudio()
-    return () => clearTimeout(timer)
-  }, [darkMode])
+  // rotate messages so personalized message comes first
+  const rotated = [
+    ...messages.slice(startIndex),
+    ...messages.slice(0, startIndex),
+  ]
+
+  setOrderedMessages(rotated)
+  setMessageIndex(0)
+
+  const timer = setTimeout(() => setShowCard(true), 2800)
+
+  playAudio()
+  return () => clearTimeout(timer)
+}, [darkMode])
 
   return (
     <main
@@ -259,8 +278,16 @@ export default function Home() {
           `}
         >
           {/* Emoji before message */}
-          {message.emoji && <span className="mr-2 text-2xl">{message.emoji}</span>}
-          {message.content}
+          {orderedMessages.length > 0 && (
+  <>
+    {orderedMessages[messageIndex].emoji && (
+      <span className="mr-2 text-2xl">
+        {orderedMessages[messageIndex].emoji}
+      </span>
+    )}
+    {orderedMessages[messageIndex].content}
+  </>
+)}
         </p>
 
         {/* Subtle sparkle overlay */}
@@ -274,19 +301,19 @@ export default function Home() {
     ========================= */}
     <div className="flex justify-center mt-6">
       <button
-        onClick={() =>
-          setMessage(messages[Math.floor(Math.random() * messages.length)])
-        }
-        className={`px-6 py-3 rounded-full font-semibold text-sm md:text-base
-          shadow-lg transition-all duration-300
-          ${darkMode
-            ? 'bg-gradient-to-r from-green-600 via-emerald-500 to-teal-400 text-white hover:scale-105 hover:brightness-110'
-            : 'bg-gradient-to-r from-green-200 via-green-300 to-teal-200 text-gray-800 hover:scale-105 hover:brightness-105'
-          }
-        `}
-      >
-        ✨ Tap for Another Message ✨
-      </button>
+  onClick={() =>
+    setMessageIndex(prev => (prev + 1) % orderedMessages.length)
+  }
+  className={`px-6 py-3 rounded-full font-semibold text-sm md:text-base
+  shadow-lg transition-all duration-300
+  ${
+    darkMode
+      ? 'bg-gradient-to-r from-green-600 via-emerald-500 to-teal-400 text-white hover:scale-105 hover:brightness-110'
+      : 'bg-gradient-to-r from-green-200 via-green-300 to-teal-200 text-gray-800 hover:scale-105 hover:brightness-105'
+  }`}
+>
+  ✨ Tap for Another Message ✨
+</button>
     </div>
   </div>
 </div>
