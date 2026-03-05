@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react'
 import { messages, Message } from '@/lib/messages'
 import { getDeviceMessage } from '@/lib/personalize'
 import { Sun, Moon } from 'lucide-react'
-export const cardTitles = [
+const cardTitles = [
   "Hello, Brave Soul! Your Journey to Wellness Begins Here",
   "Welcome! Take a Deep Breath and Relax",
   "Hi There! Courage and Calmness Await You",
