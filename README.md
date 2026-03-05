@@ -9,7 +9,7 @@ The project blends technology, design, and empathy to create a digital space whe
 
 (Add your deployment link here)
 
-https://uon-mental-health-awareness.vercel.app
+https://healing-mental-health-awareness.vercel.app
 📸 Preview
 Hero Screen
 
@@ -20,7 +20,8 @@ Message Card Experience
 
 Dynamic encouraging messages delivered in a beautifully styled interface.
 
-[ Screenshot Placeholder ]
+![[ hello_screen.png ]](public/hello_screen.png)
+
 ✨ Features
 🌊 Immersive Hero Section
 
